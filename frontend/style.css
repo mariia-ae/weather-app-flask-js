@@ -1,0 +1,157 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: 
+        -apple-systeme, 
+        BlinkMacSystemFont, 
+        "Segio UI", 
+        Roboto, 
+        sans-serif;
+    height: 100hv;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(
+        180deg,
+        #5aa9ff 0%,
+        #3d7bfd 40%,
+        #6bd5ff 100%
+    );
+    background-attachment: fixed;
+}
+.container {
+    width: 90%;
+    max-width: 400px;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    backdrop-filter: blur(40px);
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.25),
+        rgba(255, 255, 255, 0.1)
+    );
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0, 0.25),
+        inset 0 0 1px rgba(255, 255, 255, 0.4);
+}
+h1 {
+    margin-bottom: 0 0 20px 0;
+    font-weight: 500;
+    font-size: 22px;
+    opacity: 0.9;
+}
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    margin-bottom: 15px;
+    font-size: 16px;
+    outline: none;
+}
+button {
+    padding: 10px 18px;
+    margin: 5px;
+    border-radius: 14px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.096);
+    color: white;
+    backdrop-filter: blur(10px);
+    transition: 0.25s;
+}
+button:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+}
+#weatherResult {
+    margin-top: 30px;
+}
+#weatherResult p:ntn-child(1) {
+    font-size: 18px;
+    opacity: 0.8;
+}
+#weatherResult p:ntn-child(2){
+    font-size: 48px;
+    font-weight: 200;
+    margin: 10px 0;
+}
+#weatherResult p:ntn-child(2){
+    font-size: 18px;
+    opacity: 0.9;
+}
+#searchHistory {
+    margin-top: 15px;
+    width: 100%;
+}
+.weather-icon {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+.weather-temp {
+    font-size: 52px;
+    font-weight: 200;
+}
+.weather-city {
+    font-size: 20px;
+    opacity: 0.9;
+}
+.weather-desc {
+    font-size: 18px;
+    opacity: 0.7;
+}
+.history-item {
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    color: white;
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+.history-item:hover{
+    background: rgba(255, 255, 255, 0.35);
+}
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+@media (max-width: 500px) {
+    body {
+        padding: 10px;
+        align-items: flex-start;
+    }
+    .container {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    }
+    h1 {
+    font-size: 20px;
+    }
+    .weather-temp {
+    font-size: 36px;
+    }
+    input {
+    font-size: 16px;
+    }
+    button {
+    width: 100%;
+    height: 44px;
+    margin-top: 5px;
+    }
+    .buttons {
+        flex-direction: column;
+    }
+}
+
