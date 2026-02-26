@@ -4,10 +4,13 @@ import requests
 import os
 import certifi 
 import urllib3
+from dotenv import load_dotenv
+
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+load_dotenv()
 app = Flask(__name__)
-API_KEY = "58889ca27b8db2b6ac9d2f792c2d2a50"
+API_KEY = os.getenv("6cf89c6f975d22f06533439bcf8be671")
 CORS(app)
 
 @app.route("/weather")
