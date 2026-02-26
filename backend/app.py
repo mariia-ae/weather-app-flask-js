@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 load_dotenv()
 app = Flask(__name__)
-API_KEY = os.getenv("6cf89c6f975d22f06533439bcf8be671")
+API_KEY = os.getenv("API_KEY")
 CORS(app)
 
 @app.route("/weather")
