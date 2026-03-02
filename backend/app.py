@@ -1,18 +1,25 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 import requests
 import os
-import certifi 
-import urllib3
 from dotenv import load_dotenv
 
 
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
-app = Flask(__name__)
+load_dotenv()
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+FRONTEND_DIR = os.path.join(BASE_DIR, "..", "fronteend", "dist")
+
+app = Flask(
+    __name__,
+    static_folder="../frontend/dist",
+    static_url_path=""
+)
 API_KEY = os.getenv("API_KEY")
 
 CORS(app)
+@app.route("/")
+def home():
+    return app.send_static_file("index.html")
 
 @app.route("/weather")
 def get_weather():
@@ -26,7 +33,7 @@ def get_weather():
         }), 400
     url =f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric&lang=de"
     try:
-        response = requests.get(url, verify= False)
+        response = requests.get(url)
         data = response.json()
     except requests.exceptions.RequestException:
         return jsonify({"error": "API nicht erreichbar"}),500
@@ -40,6 +47,6 @@ def get_weather():
         "description": data["weather"][0]["description"]
     })
 if __name__== "__main__":
-
-    app.run(debug=True)
+    
+    app.run(host="0.0.0.0", port=5000)
     

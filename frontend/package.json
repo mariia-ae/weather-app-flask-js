@@ -1,5 +1,13 @@
 {
   "devDependencies": {
+    "concurrently": "^9.2.1",
     "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "backend": "python3 ../backend/app.py",
+    "dev": "concurrently \"npm run watch\" \"npm run backend\"",
+    "start" : "npm run dev"
   }
 }
