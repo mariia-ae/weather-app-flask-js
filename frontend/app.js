@@ -1,13 +1,11 @@
+"use strict";
 const button = document.getElementById("searchBtn");
 const input = document.getElementById("cityInput");
 const result = document.getElementById("weatherResult");
 const historyDiv = document.getElementById("searchHistory");
 const clearBtn = document.getElementById("clearBtn");
-
 input.focus();
-
-let searchHistory = JSON.parse(localStorage.getItem("weatherstory")) || [];
-
+let searchHistory = JSON.parse(localStorage.getItem("weatherstory") || "[]");
 function searchCity() {
     const city = input.value.trim();
     if (!city) {
@@ -16,31 +14,28 @@ function searchCity() {
     }
     result.innerHTML = "<div class='loading'>Loading...</div>";
     fetch(`http://127.0.0.1:5000/weather?city=${city}`)
-    .then(response => response.json())
-    .then(data => {
+        .then(response => response.json())
+        .then(data => {
         console.log(data);
-
         if (data.error) {
             result.innerHTML = data.error;
             return;
         }
-        if (!searchHistory.includes(data.city)){
+        if (!searchHistory.includes(data.city)) {
             searchHistory.push(data.city);
             if (searchHistory.length > 5)
                 searchHistory.pop();
             localStorage.setItem("weatherstory", JSON.stringify(searchHistory));
         }
         renderHistory();
-
         if (!data.description) {
             result.innerHTML = "Keine Wetterdaten";
             return;
         }
-        let icon ="🌤️";
+        let icon = "🌤️";
         const body = document.body;
         body.style.background = "";
         const desc = data.description.toLowerCase();
-
         if (desc.includes("klar") || desc.includes("sonnig")) {
             body.style.background =
                 "linear-gradient(180deg, #4698e0, #07dfebb9)";
@@ -58,13 +53,13 @@ function searchCity() {
                 "linear-gradient(180deg, #e6dada, #274046 )";
         }
         if (data.description.toLowerCase().includes("sonnig"))
-            icon="☀️";
+            icon = "☀️";
         else if (data.description.toLowerCase().includes("regen"))
-            icon="🌧️";
+            icon = "🌧️";
         else if (data.description.toLowerCase().includes("wolke"))
-            icon="☁️";
+            icon = "☁️";
         else if (data.description.toLowerCase().includes("schnee"))
-            icon="❄️";
+            icon = "❄️";
         result.innerHTML = `
         <div class="weather-icon">${icon}</div>
         <div class="weather-temp">
@@ -78,24 +73,22 @@ function searchCity() {
         </div>
         `;
     })
-    .catch(error => {
+        .catch(error => {
         result.innerHTML = "Fehler beim Laden";
         console.error(error);
     });
 }
 button.addEventListener("click", searchCity);
-input.addEventListener("keydown", function(event){
+input.addEventListener("keydown", function (event) {
     if (event.key === "Enter") {
         searchCity();
         input.focus();
         input.select();
     }
-    
 });
-
 function renderHistory() {
     historyDiv.innerHTML = "";
-    searchHistory.forEach(city => {
+    searchHistory.forEach((city) => {
         const item = document.createElement("div");
         item.className = "history-item";
         item.textContent = city;
@@ -108,7 +101,8 @@ function renderHistory() {
 }
 clearBtn.addEventListener("click", () => {
     searchHistory = [];
-    historyDiv.innerHTML ="";
+    historyDiv.innerHTML = "";
     localStorage.removeItem("weatherstory");
 });
-renderHistory()
+renderHistory();
+//# sourceMappingURL=app.js.map
