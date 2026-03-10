@@ -13,7 +13,7 @@ function searchCity() {
         return;
     }
     result.innerHTML = "<div class='loading'>Loading...</div>";
-    fetch(`http://127.0.0.1:5000/weather?city=${city}`)
+    fetch(`/weather?city=${city}`)
         .then(response => response.json())
         .then(data => {
         console.log(data);
