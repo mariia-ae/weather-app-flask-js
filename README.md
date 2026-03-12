@@ -19,15 +19,18 @@ Backend:
 - Flask
 - Requests
 - Flask-CORS
+
 Frontend:
 - HTML
 - CSS
 - TypeScript
 - JavaScript (kompiliert aus TypeScript)
+
 Deployment:
 - Docker
 - docker-compose
 - Railway
+
 API:
 - OpenWether API
 
