@@ -3,7 +3,7 @@ Eine einfache Webanwendung zur Anzeige aktueller Wetterdaten für Städte weltwe
 Die Anwendung verwendet eine externe Wetter-API und besteht aus einem Python-Backend sowie einem Frontend in TypeScript.
 Die App ermöglicht es, nach Städten zu suchen und aktuelle Wetterinformation wie Temperatur und Wetterbeschreibung anzuzeigen.
 
-Live-Demo: https://web-production-4a128.up.railway.app/
+Live-Demo: https://weather-app-flask-js.onrender.com/
 
 ## Funktionen
 - Suche nach Wetterdaten für belibegte Städte
